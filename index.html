@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAVAYA — Lavandería Self-Service</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor cabecera-interior">
+      <div class="marca">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <rect x="3" y="2" width="18" height="20" rx="3"/>
+          <circle cx="12" cy="13" r="5"/>
+          <path d="M7 6h2M15 6h2"/>
+        </svg>
+        <h1>LAVAYA</h1>
+      </div>
+
+      <nav class="nav-web" aria-label="Principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#reservar">Reservar</a>
+        <a href="#mi-ciclo">Mi ciclo</a>
+        <a href="#panel">Panel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <!-- PANTALLA 1: INICIO -->
+    <section id="inicio" class="pantalla" aria-labelledby="titulo-inicio">
+      <div class="col-datos">
+        <h2 id="titulo-inicio">Hola, Jeyson</h2>
+        <p class="subtitulo">Sede Campus Norte · A 3 min</p>
+
+        <div class="aviso-preventivo" role="region" aria-label="Aviso de recargo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 8v4M12 16h.01"/>
+          </svg>
+          <div>
+            <strong>Sin cobros sorpresa</strong>
+            <p>5 min gratis al terminar. Luego S/ 1.50 cada 10 min con alerta previa.</p>
+          </div>
+        </div>
+
+        <form class="filtro-rapido" action="#reservar">
+          <label for="filtro-tipo">Filtrar máquinas cercanas</label>
+          <select id="filtro-tipo" name="tipo">
+            <option value="todas">Todas las máquinas (4)</option>
+            <option value="libres">Solo disponibles ahora (2)</option>
+            <option value="lavadoras">Lavadoras (3)</option>
+          </select>
+        </form>
+      </div>
+
+      <div class="col-contenido">
+        <h3>Máquinas cercanas</h3>
+        <div class="lista-tarjetas">
+          <article class="tarjeta">
+            <div class="tarjeta-cabecera">
+              <strong>Lavadora #1 · 8 kg</strong>
+              <span class="chip chip-libre">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Libre
+              </span>
+            </div>
+            <p>Ciclo 45 min · S/ 8.50</p>
+            <a class="boton" href="#reservar">Elegir Lavadora #1</a>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta-cabecera">
+              <strong>Lavadora #3 · 10 kg</strong>
+              <span class="chip chip-libre">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Libre
+              </span>
+            </div>
+            <p>Ciclo 45 min · S/ 9.50</p>
+            <a class="boton" href="#reservar">Elegir Lavadora #3</a>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta-cabecera">
+              <strong>Secadora #1 · 10 kg</strong>
+              <span class="chip chip-uso">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                En uso (14m)
+              </span>
+            </div>
+            <p>Libre a las 10:35 · S/ 7.00</p>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta-cabecera">
+              <strong>Lavadora #2 · 8 kg</strong>
+              <span class="chip chip-error">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                Averiada
+              </span>
+            </div>
+            <p>Falla en compuerta</p>
+            <a class="enlace-alerta" href="#reservar-error">Ver detalle de falla</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: RESERVAR -->
+    <section id="reservar" class="pantalla" aria-labelledby="titulo-reservar">
+      <div class="col-datos">
+        <h2 id="titulo-reservar">Reservar máquina</h2>
+        <p class="subtitulo">Bloquea tu turno entre clases</p>
+
+        <div class="resumen-caja">
+          <p><strong>Sede:</strong> Campus Norte</p>
+          <p><strong>Duración:</strong> 45 minutos</p>
+          <p><strong>Tolerancia retiro:</strong> 5 min sin costo</p>
+          <p class="precio-destacado">Total: S/ 8.50</p>
+        </div>
+      </div>
+
+      <div class="col-contenido">
+        <form class="formulario" action="#pago">
+          <fieldset class="grupo-opciones">
+            <legend>1. Elige máquina disponible</legend>
+            <label class="opcion-radio">
+              <input type="radio" name="maquina" value="lav1" checked>
+              <span>Lavadora #1 (8 kg) — Libre ahora</span>
+            </label>
+            <label class="opcion-radio">
+              <input type="radio" name="maquina" value="lav3">
+              <span>Lavadora #3 (10 kg) — Libre ahora</span>
+            </label>
+          </fieldset>
+
+          <div class="campo">
+            <label for="hora-turno">2. Elige hora de inicio</label>
+            <select id="hora-turno" name="hora">
+              <option value="10:30">10:30 AM (En 10 min)</option>
+              <option value="11:30">11:30 AM (Hueco mediodía)</option>
+              <option value="12:30">12:30 PM (Antes de laboratorio)</option>
+            </select>
+          </div>
+
+          <a class="boton" href="#pago">Continuar al pago</a>
+          <a class="boton-secundario" href="#reservar-error">Simular máquina ocupada</a>
+        </form>
+      </div>
+    </section>
+
+    <!-- SECCIÓN DE ERROR EN RESERVA -->
+    <section id="reservar-error" class="pantalla" role="alert" aria-labelledby="titulo-error">
+      <div class="col-datos">
+        <h2 id="titulo-error">Máquina no disponible</h2>
+        <p class="subtitulo">Lavadora #2 fuera de servicio</p>
+      </div>
+
+      <div class="col-contenido">
+        <div class="caja-error">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <div>
+            <h3>Lavadora #2 averiada o recién ocupada</h3>
+            <p>Detectamos bloqueo en puerta. No se realizó ningún cobro a tu cuenta.</p>
+            <p><strong>Alternativa lista:</strong> Lavadora #1 libre a las 10:30 AM.</p>
+          </div>
+        </div>
+
+        <div class="acciones-fila">
+          <a class="boton" href="#pago">Reservar Lavadora #1 ahora</a>
+          <a class="boton-secundario" href="#reservar">Volver a elegir</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: PAGO -->
+    <section id="pago" class="pantalla" aria-labelledby="titulo-pago">
+      <div class="col-datos">
+        <h2 id="titulo-pago">Resumen y cobro</h2>
+        <p class="subtitulo">Transparencia antes de pagar</p>
+
+        <div class="resumen-caja">
+          <p><strong>Máquina:</strong> Lavadora #1 (8 kg)</p>
+          <p><strong>Horario:</strong> Hoy, 10:30 — 11:15 AM</p>
+          <p><strong>Lavado estándar:</strong> S/ 8.50</p>
+          <p><strong>Recargo por retraso:</strong> S/ 0.00 (alerta 5 min antes)</p>
+          <p class="precio-destacado">Total a pagar: S/ 8.50</p>
+        </div>
+      </div>
+
+      <div class="col-contenido">
+        <form class="formulario" action="#mi-ciclo">
+          <fieldset class="grupo-opciones">
+            <legend>Método de pago rápido</legend>
+            <label class="opcion-radio">
+              <input type="radio" name="metodo" value="billetera" checked>
+              <span>Billetera móvil (Yape / Plin)</span>
+            </label>
+            <label class="opcion-radio">
+              <input type="radio" name="metodo" value="tarjeta">
+              <span>Tarjeta débito vinculada •••• 4821</span>
+            </label>
+          </fieldset>
+
+          <div class="campo">
+            <label for="aviso-sms">Teléfono para alerta de fin de ciclo</label>
+            <input id="aviso-sms" type="tel" value="987 654 321" required>
+          </div>
+
+          <a class="boton" href="#mi-ciclo">Pagar S/ 8.50 y activar</a>
+          <a class="boton-secundario" href="#reservar">Cambiar horario</a>
+        </form>
+      </div>
+    </section>
+
+    <!-- PANTALLA 4: MI CICLO -->
+    <section id="mi-ciclo" class="pantalla" aria-labelledby="titulo-ciclo">
+      <div class="col-datos">
+        <h2 id="titulo-ciclo">Mi ciclo activo</h2>
+        <p class="subtitulo">Lavadora #1 · Turno 10:30 AM</p>
+
+        <div class="contador-caja">
+          <span class="etiqueta-tiempo">Tiempo restante</span>
+          <strong class="tiempo-grande">28 min</strong>
+          <div class="barra-progreso" role="progressbar" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso del lavado">
+            <div class="barra-relleno"></div>
+          </div>
+          <p>Finaliza a las 11:15 AM</p>
+        </div>
+      </div>
+
+      <div class="col-contenido">
+        <div class="aviso-preventivo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <div>
+            <strong>Alerta activa sin recargo</strong>
+            <p>Te avisaremos a las 11:10 AM. Tienes hasta las 11:20 AM para retirar sin cobro extra.</p>
+          </div>
+        </div>
+
+        <ol class="pasos-ciclo">
+          <li class="paso-hecho">1. Reserva confirmada (10:25 AM)</li>
+          <li class="paso-activo">2. Lavado en curso (28 min restantes)</li>
+          <li>3. Aviso preventivo (11:10 AM)</li>
+          <li>4. Retiro sin recargo (hasta 11:20 AM)</li>
+        </ol>
+
+        <a class="boton-secundario" href="#inicio">Volver al inicio</a>
+      </div>
+    </section>
+
+    <!-- PANTALLA 5: PANEL (SOLO WEB) -->
+    <section id="panel" class="pantalla solo-web" aria-labelledby="titulo-panel">
+      <div class="col-datos">
+        <h2 id="titulo-panel">Panel de máquinas</h2>
+        <p class="subtitulo">Monitoreo en vivo · Campus Norte</p>
+
+        <div class="metricas-grid">
+          <div class="metrica">
+            <strong>2 / 4</strong>
+            <span>Libres</span>
+          </div>
+          <div class="metrica">
+            <strong>1</strong>
+            <span>En uso</span>
+          </div>
+          <div class="metrica metrica-alerta">
+            <strong>1</strong>
+            <span>Averiada</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-contenido">
+        <div class="tabla-contenedor">
+          <table>
+            <thead>
+              <tr>
+                <th>Máquina</th>
+                <th>Estado</th>
+                <th>Tiempo / Detalle</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Lavadora #1</td>
+                <td><span class="chip chip-libre">Libre</span></td>
+                <td>Lista para usar</td>
+                <td><a href="#reservar">Reservar</a></td>
+              </tr>
+              <tr>
+                <td>Lavadora #2</td>
+                <td><span class="chip chip-error">Averiada</span></td>
+                <td>Sensor de puerta</td>
+                <td><a href="#reservar-error">Ver alerta</a></td>
+              </tr>
+              <tr>
+                <td>Lavadora #3</td>
+                <td><span class="chip chip-libre">Libre</span></td>
+                <td>Lista para usar</td>
+                <td><a href="#reservar">Reservar</a></td>
+              </tr>
+              <tr>
+                <td>Secadora #1</td>
+                <td><span class="chip chip-uso">En uso</span></td>
+                <td>14 min restantes</td>
+                <td>Espera</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN MÁS (SOLO MÓVIL) -->
+    <section id="mas" class="pantalla solo-movil" aria-labelledby="titulo-mas">
+      <div class="col-datos">
+        <h2 id="titulo-mas">Más opciones</h2>
+        <p class="subtitulo">Reglas y accesos rápidos</p>
+      </div>
+
+      <div class="col-contenido">
+        <div class="tarjeta">
+          <strong>Regla de recargos</strong>
+          <p>5 minutos de cortesía al acabar. Recargo de S/ 1.50 cada 10 min solo tras dos alertas.</p>
+        </div>
+        <div class="tarjeta">
+          <strong>Soporte en local</strong>
+          <p>¿Máquina bloqueada? Cambia de equipo sin costo desde Reservar.</p>
+          <a class="boton" href="#reservar">Ir a Reservar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>LAVAYA · Lavandería Self-Service Universitaria</p>
+    </div>
+  </footer>
+
+  <nav class="nav-movil" aria-label="Principal">
+    <a href="#inicio">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>Inicio</span>
+    </a>
+    <a href="#reservar">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
+      <span>Reservar</span>
+    </a>
+    <a href="#mi-ciclo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>Mi ciclo</span>
+    </a>
+    <a href="#mas">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+      <span>Más</span>
+    </a>
+  </nav>
+</body>
+</html>
